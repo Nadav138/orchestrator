@@ -1,4 +1,4 @@
-# Learning journey: the MQSC Orchestrator
+# My learning: the MQSC Orchestrator
 
 My personal workspace for learning how the MQSC Orchestrator turns a hybrid
 quantum-classical calculation into scheduled HPC jobs. This folder lives only in
