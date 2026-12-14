@@ -71,7 +71,7 @@ repos:
     hooks:
       - id: shellcheck
   - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: v0.0.115
+    rev: v1.2.0
     hooks:
       - id: ty
         # uv check skips virtual workspace roots; check the repository tools explicitly.
