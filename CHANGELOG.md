@@ -9,6 +9,9 @@ This project adheres to [Semantic Versioning].
 
 ### Changed
 
+- ⬆️ Deploy [Slurm 26.11.1] with fixes for recreated dynamic nodes, priority
+  accrual for jobs waiting on dependencies, and accounting rollups. ([#34])
+  ([**@burgholzer**])
 - ⬆️ Deploy [Slurm 26.11.0] with upstream fixes for job completion and
   reservation accounting. ([#16]) ([**@burgholzer**])
 - ⬆️ Run Slurm accounting on MariaDB 13.0 and upgrade system tables when reusing
@@ -30,10 +33,12 @@ This project adheres to [Semantic Versioning].
 <!-- Version links -->
 
 [0.1.0]: https://github.com/munich-quantum-software/orchestrator/releases/tag/v0.1.0
+[Slurm 26.11.1]: https://github.com/SchedMD/slurm/releases/tag/slurm-26-11-1-1
 [Slurm 26.11.0]: https://github.com/SchedMD/slurm/releases/tag/slurm-26-11-0-1
 
 <!-- PR links -->
 
+[#34]: https://github.com/munich-quantum-software/orchestrator/pull/34
 [#16]: https://github.com/munich-quantum-software/orchestrator/pull/16
 [#15]: https://github.com/munich-quantum-software/orchestrator/pull/15
 [#14]: https://github.com/munich-quantum-software/orchestrator/pull/14
