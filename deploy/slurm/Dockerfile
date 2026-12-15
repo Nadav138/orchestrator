@@ -74,8 +74,8 @@ COPY --from=native /opt/mqsc-environment /opt/mqsc-environment
 COPY --from=orchestrator pyproject.toml uv.lock /opt/workspace/
 COPY --from=orchestrator demos/qc-afqmc/pyproject.toml /opt/workspace/demos/qc-afqmc/pyproject.toml
 RUN --mount=type=cache,target=/root/.cache/uv \
-    UV_PROJECT_ENVIRONMENT=/opt/venv uv sync --project /opt/workspace --frozen --all-packages --no-dev \
-        --no-install-package mqt-core
+    UV_PROJECT_ENVIRONMENT=/opt/venv uv sync --project /opt/workspace --frozen \
+        --package qc-afqmc --only-group runtime --no-install-package mqt-core
 
 FROM python AS runtime
 

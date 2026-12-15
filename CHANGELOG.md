@@ -36,7 +36,7 @@ This project adheres to [Semantic Versioning].
 [Slurm 26.11.1]: https://github.com/SchedMD/slurm/releases/tag/slurm-26-11-1-1
 [Slurm 26.11.0]: https://github.com/SchedMD/slurm/releases/tag/slurm-26-11-0-1
 
-<!-- PR links -->
+<!-- PR links (sorted by PR number in descending order) -->
 
 [#34]: https://github.com/munich-quantum-software/orchestrator/pull/34
 [#16]: https://github.com/munich-quantum-software/orchestrator/pull/16

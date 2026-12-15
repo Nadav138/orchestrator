@@ -17,7 +17,9 @@ classifiers = [
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
 ]
-dependencies = [
+
+[dependency-groups]
+runtime = [
   "matplotlib>=3.11.2",
   "mpi4py>=4.1.2",
   "mqt-core[pennylane,qiskit]>=4.2.1",
@@ -29,4 +31,5 @@ dependencies = [
 ]
 
 [tool.uv]
+default-groups = [ "runtime" ]
 package = false

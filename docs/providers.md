@@ -12,7 +12,7 @@ a device through one HRES resource with the same name.
    `mqt.core.qdmi.manifests` entry point registers its device IDs.
 2. **Catalogue.** `/etc/mqt-core/qdmi.json` (from `deploy/slurm/qdmi.json`)
    enables, disables, or configures devices by ID; see
-   [Core's configuration guide](https://mqt.readthedocs.io/projects/core/en/latest/qdmi/configuration.html).
+   [Core's configuration guide](https://mqt.readthedocs.io/projects/core/stable/qdmi/configuration.html).
 3. **Admit.** Add an HRES entry to `deploy/slurm/resources.yaml` and its
    `license/<id>` TRES to `AccountingStorageTRES` in `slurm.conf`. The Lua
    callback opens the device every 30 seconds for local devices and every three

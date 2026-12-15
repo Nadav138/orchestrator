@@ -7,8 +7,16 @@
 # See https://llvm.org/LICENSE.txt for license information.
 
 [dependency-groups]
-dev = [ { include-group = "test" }, { include-group = "docs" }, { include-group = "lint" } ]
-test = [ "pytest>=9.1" ]
+dev = [
+  "mqt-nox~=1.0.2",
+  { include-group = "test" },
+  { include-group = "docs" },
+  { include-group = "lint" },
+]
+test = [
+  "pytest>=9.1",
+  "pytest-cov>=7.1",
+]
 docs = [
   "furo>=2025.12.19",
   "myst-parser>=5.1",
@@ -17,7 +25,10 @@ docs = [
   "sphinx-design>=0.7",
   "sphinxext-opengraph>=0.13",
 ]
-lint = [ "fonttools>=4.68", "prek>=0.5.7", "ruff>=0.17.1", "ty>=0.0.91" ]
+lint = [
+  "fonttools>=4.68",
+  "prek>=0.6",
+]
 native-build = [
   "cmake>=4.4.1",
   "nanobind>=3.1",
