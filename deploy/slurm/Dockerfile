@@ -49,6 +49,7 @@ RUN mkdir -p /tmp/setup-mlir \
     && rm -rf /tmp/setup-mlir
 COPY --from=orchestrator pyproject.toml uv.lock /opt/build-workspace/
 COPY --from=orchestrator demos/qc-afqmc/pyproject.toml /opt/build-workspace/demos/qc-afqmc/pyproject.toml
+COPY --from=orchestrator demos/sqd/pyproject.toml /opt/build-workspace/demos/sqd/pyproject.toml
 RUN --mount=type=cache,target=/root/.cache/uv \
     UV_PROJECT_ENVIRONMENT=/opt/venv uv sync --project /opt/build-workspace --frozen --only-group native-build
 
@@ -73,6 +74,7 @@ COPY --from=native /opt/native-store/opt/spack/opt /opt/spack/opt
 COPY --from=native /opt/mqsc-environment /opt/mqsc-environment
 COPY --from=orchestrator pyproject.toml uv.lock /opt/workspace/
 COPY --from=orchestrator demos/qc-afqmc/pyproject.toml /opt/workspace/demos/qc-afqmc/pyproject.toml
+COPY --from=orchestrator demos/sqd/pyproject.toml /opt/workspace/demos/sqd/pyproject.toml
 RUN --mount=type=cache,target=/root/.cache/uv \
     UV_PROJECT_ENVIRONMENT=/opt/venv uv sync --project /opt/workspace --frozen --all-packages --no-dev \
         --no-install-package mqt-core
