@@ -31,7 +31,7 @@ native-build = [
 required-version = ">=0.13.5"
 
 [tool.uv.workspace]
-members = [ "demos/qc-afqmc" ]
+members = [ "demos/qc-afqmc", "demos/sqd" ]
 
 
 [tool.ruff]
@@ -71,7 +71,7 @@ notice-rgx = "(?i)Copyright\\s+(?:\\(c\\)\\s+)?\\d{4}"
 ban-relative-imports = "all"
 
 [tool.ruff.lint.isort]
-known-first-party = [ "allocated_device", "qmc" ]
+known-first-party = [ "allocated_device", "configurations", "qmc", "sqd" ]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
