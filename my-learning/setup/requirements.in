@@ -1,0 +1,40 @@
+# Unified Quantum-HPC local & remote experimentation environment (Python 3.14)
+#
+# Aligned 1:1 with upstream MQSC Orchestrator (.python-version = 3.14,
+# demos/qc-afqmc/pyproject.toml, and uv.lock), plus CUDA-Q, Jupyter, and
+# analysis/testing tools for local and remote HPC experimentation.
+#
+# Kept under my-learning/setup/ so upstream Orchestrator files and uv.lock stay untouched.
+# Regenerate lockfile:
+#   uv pip compile --universal --python-version 3.14 my-learning/setup/requirements.in -o my-learning/setup/requirements.lock.txt
+
+# MQSC Orchestrator / QC-AFQMC scientific stack (1:1 with uv.lock)
+mqt-core[pennylane,qiskit]==4.2.1
+pennylane==0.45.1
+qiskit==2.6.2
+pyscf==2.15.1
+numba==0.68.1
+openfermion==1.8.1
+mpi4py==4.1.2
+h5py==3.16.0
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+
+# Additional quantum-HPC SDK
+cudaq>=0.17.0
+
+# Interactive notebooks, analysis & optimization
+ipykernel>=7.4.0
+ipython>=9.19.1
+nbclient>=0.11.0
+nbformat>=5.11.1
+pandas>=3.0.6
+plotly>=5.24.1
+pyomo>=6.9.5
+tabulate>=0.10.0
+
+# Testing & linting (aligned with repo dev group)
+pytest>=9.2.0
+ruff>=0.17.1
+python-dotenv>=1.2.4
