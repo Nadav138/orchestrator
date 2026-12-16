@@ -6,7 +6,8 @@ my fork. It is not part of the upstream project.
 
 | File                                             | What it holds                                        |
 | ------------------------------------------------ | ---------------------------------------------------- |
-| [Orchestrator_Lab.ipynb](Orchestrator_Lab.ipynb) | Interactive lab, from a Bell circuit to the H₂ demo  |
+| [Orchestrator_Lab.ipynb](Orchestrator_Lab.ipynb) | Interactive lab, from a Bell circuit to H₂ and SQD   |
+| [setup/](setup/README.md)                        | Reproducible `.venv-quantum-hpc` Python 3.14 setup   |
 | [journal/](journal/README.md)                    | Dated notes, experiments and open questions          |
 | [references.md](references.md)                   | Papers, tools and documentation I have come across   |
 
@@ -206,5 +207,6 @@ on one host, so it shows the wiring and says nothing about scaling.
 ## Upstream sources
 
 [Architecture](../docs/architecture.md) · [QC-AFQMC showcase](../docs/afqmc.md)
-· [Deployment](../docs/deployment.md) · [Operations](../docs/operations.md) ·
-[Providers](../docs/providers.md) · [Validation](../docs/validation.md)
+· [SQD demo](../demos/sqd/README.md) · [Deployment](../docs/deployment.md) ·
+[Operations](../docs/operations.md) · [Providers](../docs/providers.md) ·
+[Validation](../docs/validation.md)
