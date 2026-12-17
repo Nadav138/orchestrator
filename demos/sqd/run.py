@@ -6,7 +6,16 @@
 # Licensed under the Apache License v2.0 with LLVM Exceptions.
 # See https://llvm.org/LICENSE.txt for license information.
 
-"""Run the sample-based quantum diagonalization (SQD) H2 workflow with MQT Core and QDMI."""
+"""Run the sample-based quantum diagonalization (SQD) H2 workflow with MQT Core and QDMI.
+
+Follows the single-pass SQD core of Robledo-Moreno et al., "Chemistry Beyond the
+Scale of Exact Diagonalization on a Quantum-Centric Supercomputer"
+(arXiv:2405.05068, 2024): sample a trial circuit in the computational basis,
+filter bitstrings to the conserved (n_alpha, n_beta) electron sector, subsample
+determinant batches, and project/diagonalize the molecular Hamiltonian
+classically (sequentially or across MPI ranks). Iterative S-CORE configuration
+recovery, carryover, spin-product closure, and LUCJ circuits are omitted here.
+"""
 
 from __future__ import annotations
 

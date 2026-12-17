@@ -6,7 +6,12 @@
 # Licensed under the Apache License v2.0 with LLVM Exceptions.
 # See https://llvm.org/LICENSE.txt for license information.
 
-"""Slater-Condon subspace projection, diagonalization, and MPI batch execution for SQD."""
+"""Slater-Condon subspace projection, diagonalization, and MPI batch execution for SQD.
+
+Implements the classical subspace-projection and distributed eigensolver stage
+of SQD (Robledo-Moreno et al., arXiv:2405.05068, 2024), using dense ``eigh`` on
+the sampled determinants in this small-molecule baseline.
+"""
 
 from __future__ import annotations
 
