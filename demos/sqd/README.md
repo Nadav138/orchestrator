@@ -5,6 +5,17 @@ This application implements a single-pass sample-based quantum diagonalization
 Core PennyLane execution, Slater-Condon subspace projection, and MPI batch
 diagonalization.
 
+The core workflow follows Robledo-Moreno et al., *Chemistry Beyond the Scale of
+Exact Diagonalization on a Quantum-Centric Supercomputer*
+([arXiv:2405.05068](https://arxiv.org/abs/2405.05068), 2024): sample
+computational-basis bitstrings from a quantum trial circuit, filter to the
+conserved `(n_alpha, n_beta)` electron sector, draw determinant batches weighted
+by empirical counts, project the second-quantized Hamiltonian onto each sampled
+subspace, and diagonalize classically in parallel. This single-pass H₂
+baseline omits iterative self-consistent configuration recovery (S-CORE),
+cross-iteration carryover, and separate `(alpha, beta)` spin-product closure
+(using a minimal four-wire double-excitation circuit rather than LUCJ).
+
 Run it in the shared MQSC Orchestrator environment. `run.py --stage measure`
 compiles and samples the four-wire H₂ trial circuit on the allocated QDMI device
 and writes `measurements.json`, releasing the quantum allocation as soon as

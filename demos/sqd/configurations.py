@@ -8,6 +8,10 @@
 
 """Spin-orbital bitstring decoding, electron-sector filtering, and batch subsampling.
 
+Implements the configuration-mapping and batch-sampling steps of SQD
+(Robledo-Moreno et al., arXiv:2405.05068, 2024) in a single-pass form without
+iterative S-CORE configuration recovery or spin-product closure.
+
 Spin-orbital and bitstring convention (blocked spin order, descending bit labels):
     * Wires ``0 .. M-1`` encode alpha (spin-up) spatial orbitals ``0 .. M-1``.
     * Wires ``M .. 2M-1`` encode beta (spin-down) spatial orbitals ``0 .. M-1``.
