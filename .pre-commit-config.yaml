@@ -116,7 +116,7 @@ repos:
 
   ## Format Markdown files with rumdl
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.3.11
+    rev: v0.4.2
     hooks:
       - id: rumdl
         args: [--fix]
@@ -144,7 +144,7 @@ repos:
 
   ## Check Python types with ty
   - repo: https://github.com/astral-sh/ty-pre-commit
-    rev: v1.2.0
+    rev: v1.4.0
     hooks:
       - id: ty
         # Check the tools at the virtual workspace root.
