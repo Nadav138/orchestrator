@@ -475,9 +475,11 @@ def test_applications() -> None:
         "--time=10",
         "--mem=8G",
         "--output=/jobs/afqmc-measure.log",
-        "--wrap",
-        "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 srun python /workspace/demos/qc-afqmc/run.py "
-        "--stage measure --smoke --output /jobs/afqmc",
+        "/workspace/demos/qc-afqmc/measure.sh",
+        "--seed=0",
+        "--smoke",
+        "--output",
+        "/jobs/afqmc",
         timeout=30,
     ).stdout.strip()
     if not re.fullmatch(r"[0-9]+", measurement):
@@ -504,7 +506,10 @@ def test_applications() -> None:
     wait_for("AFQMC measurement", lambda: job_finished(measurement), timeout=660)
     wait_for("AFQMC propagation", lambda: job_finished(propagation), timeout=660)
     summary = json.loads((RUNTIME / "jobs/afqmc/summary.json").read_text())
-    assert summary["qdmi_jobs"] > 0
+    assert summary["qdmi_jobs"] == 1
+    log = (RUNTIME / "jobs/afqmc-measure.log").read_text()
+    assert log.count("QDMI job ID: ") == 1
+    assert not (RUNTIME / "jobs/afqmc/measurements.json.tmp").exists()
     assert summary["device"] == "mqt.ddsim.default"
     assert summary["workload"]["name"] == "smoke"
     assert summary["workers"] == 4

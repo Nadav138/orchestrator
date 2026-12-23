@@ -31,10 +31,9 @@ lint = [
 ]
 native-build = [
   "cmake>=4.4.1",
-  "nanobind>=3.1",
+  "nanobind~=3.1.0",
   "pip>=26.2.2",
-  "scikit-build-core>=1.1.1",
-  "vcs-versioning>=2.6",
+  "scikit-build-core>=1.2",
 ]
 
 

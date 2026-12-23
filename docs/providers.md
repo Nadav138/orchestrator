@@ -173,7 +173,8 @@ digital device without submitting anything to it:
 2. Compile an asymmetric circuit to the exact payload that submission would
    send.
 3. Run that payload on DDSIM, or the same target-native program as Base Profile
-   QIR when DDSIM cannot read the format, and check the decoded counts.
+   QIR when DDSIM cannot read the format. Both serializations share one
+   placement. Decode counts with the readout layout of the payload DDSIM ran.
 
 Each week, or on demand, the workflow checks IQM Emerald, Garnet, and Sirius;
 IBM Aachen and Berlin; and on Amazon Braket, AQT Ibex Q1, IonQ Forte 1, IQM
