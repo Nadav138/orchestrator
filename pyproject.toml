@@ -58,20 +58,20 @@ preview = true
 docstring-code-format = true
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = [ "docstring-missing-exception", "docstring-missing-returns", "implicit-namespace-package", "T20" ]
+"tests/**" = [ "DOC201", "DOC501", "INP001", "T20" ]
 "scripts/**" = [
-  "docstring-missing-exception",
-  "implicit-namespace-package",
-  "import-outside-top-level",
+  "DOC501",
+  "INP001",
+  "PLC0415",
   "T20",
 ]  # Native checks load their runtime inside entry functions.
-"deploy/**" = [ "implicit-namespace-package" ]
+"deploy/**" = [ "INP001" ]
 "docs/**" = [
-  "builtin-variable-shadowing",
-  "implicit-namespace-package",
+  "A001",
+  "INP001",
   "T20",
 ]  # Sphinx configuration names are prescribed.
-"demos/**" = [ "implicit-namespace-package" ]
+"demos/**" = [ "INP001" ]
 "noxfile.py" = [ "T20" ]
 
 [tool.ruff.lint.flake8-copyright]
@@ -89,12 +89,13 @@ convention = "google"
 [tool.ruff.lint]
 select = [ "ALL" ]
 ignore = [
-  "assert",                       # Use of assert detected
-  "C90",                          # <...> too complex
-  "magic-value-comparison",       # Magic value used in comparison
-  "missing-trailing-comma",       # Conflicts with formatter
-  "PLR09",                        # Too many <...>
-  "suspicious-subprocess-import", # `subprocess` module is possibly insecure
+  "C90",     # <...> too complex
+  "COM812",  # Conflicts with formatter
+  "PLR09",   # Too many <...>
+  "PLR2004", # Magic value used in comparison
+  "RUF201",  # Allow rule codes in configuration
+  "S101",    # Use of assert detected
+  "S404",    # `subprocess` module is possibly insecure
 ]
 unfixable = [ "T20" ]  # Report output calls instead of deleting them.
 future-annotations = true
