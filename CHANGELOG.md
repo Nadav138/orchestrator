@@ -7,6 +7,13 @@ This project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+### Added
+
+- ✨ Add a single-pass H₂ SQD demo with DDSIM sampling, a dependent MPI job and
+  checks against PySCF.
+  ([Original demo](https://github.com/Nadav138/orchestrator/commit/6070c965b0d653adb9278a26bf855be3109db95b))
+  ([**@Nadav138**](https://github.com/Nadav138))
+
 ## [0.2.0] - 2026-12-23
 
 ### Changed
