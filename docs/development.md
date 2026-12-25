@@ -9,8 +9,8 @@ provider transport belongs in the device repositories.
 
 Use uv 0.13.5 or newer. The application and repository tooling use Python 3.14,
 without an upper Python-version bound. The root is a virtual uv workspace;
-`demos/qc-afqmc` is its non-packaged application member. There is no root wheel
-to build or publish.
+`demos/qc-afqmc` and `demos/sqd` are its non-packaged application members. There
+is no root wheel to build or publish.
 
 ```bash
 uv sync --locked --only-group dev
@@ -22,8 +22,9 @@ uvx nox --non-interactive -s lint tests docs
 Modern nox reads its inline script metadata itself. Standalone administration
 scripts also use PEP 723. The default development groups contain only tooling;
 they do not pull in MPI or the chemistry stack. For local application work, use
-`uv sync --locked --package qc-afqmc` to install the demo's `runtime` group.
-Full integration uses the source-built components inside the deployment image.
+`uv sync --locked --package qc-afqmc` or `uv sync --locked --package sqd` to
+install the corresponding demo's `runtime` group. Full integration uses the
+source-built components inside the deployment image.
 
 Spack owns the native component graph in `deploy/spack`: Slurm, Core, the QDMI
 providers, and the AWS SDK clients they link. Spack discovers the image

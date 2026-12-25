@@ -464,7 +464,8 @@ def test_applications() -> None:
         "--wrap",
         "srun python /workspace/scripts/check_workflows.py && "
         "srun python /workspace/scripts/check_provider_targets.py mqt.ddsim.default && "
-        "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 srun python /workspace/tests/slurm/check_afqmc.py",
+        "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 srun python /workspace/tests/slurm/check_afqmc.py && "
+        "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 srun python /workspace/tests/slurm/check_sqd.py",
         timeout=660,
     )
     measurement = job(
@@ -527,6 +528,63 @@ def test_applications() -> None:
     assert any(
         row.startswith(f"{measurement}|COMPLETED|0:0|1|") and "mem=8G" in row for row in accounting.splitlines()
     ), accounting
+
+    sqd_measurement = job(
+        "sbatch",
+        "--parsable",
+        "--partition=quantum",
+        "--licenses=mqt.ddsim.default:1",
+        "--time=10",
+        "--mem=2G",
+        "--output=/jobs/sqd-measure.log",
+        "--wrap",
+        "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 srun python /workspace/demos/sqd/run.py "
+        "--stage measure --smoke --output /jobs/sqd",
+        timeout=30,
+    ).stdout.strip()
+    if not re.fullmatch(r"[0-9]+", sqd_measurement):
+        msg = f"Invalid SQD measurement job ID: {sqd_measurement!r}"
+        raise RuntimeError(msg)
+    sqd_diagonalization = job(
+        "sbatch",
+        "--parsable",
+        "--partition=compute",
+        "--nodes=2",
+        "--ntasks=4",
+        "--ntasks-per-node=2",
+        "--cpus-per-task=1",
+        "--mem=2G",
+        f"--dependency=afterok:{sqd_measurement}",
+        "--kill-on-invalid-dep=yes",
+        "--time=10",
+        "--output=/jobs/sqd-diagonalize.log",
+        "--wrap",
+        "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; "
+        "mpirun --bind-to core python -m mpi4py "
+        "/workspace/demos/sqd/run.py --stage diagonalize --mpi --output /jobs/sqd",
+    ).stdout.strip()
+    wait_for("SQD measurement", lambda: job_finished(sqd_measurement), timeout=300)
+    wait_for("SQD diagonalization", lambda: job_finished(sqd_diagonalization), timeout=300)
+    sqd_summary = json.loads((RUNTIME / "jobs/sqd/summary.json").read_text(encoding="utf-8"))
+    assert sqd_summary["qdmi_jobs"] > 0
+    assert sqd_summary["device"] == "mqt.ddsim.default"
+    assert sqd_summary["workload"]["name"] == "smoke"
+    assert sqd_summary["workers"] == 4
+    assert abs(sqd_summary["union_sqd_energy"] - sqd_summary["fci_energy"]) < 1e-10
+    sqd_accounting = job(
+        "sacct",
+        "-X",
+        "-P",
+        "--noheader",
+        "-j",
+        f"{sqd_measurement},{sqd_diagonalization}",
+        "--format=JobID,State,ExitCode,NNodes,AllocTRES%200",
+    ).stdout
+    (RUNTIME / "jobs/sqd-accounting.txt").write_text(sqd_accounting, encoding="utf-8")
+    assert f"{sqd_diagonalization}|COMPLETED|0:0|2|" in sqd_accounting, sqd_accounting
+    assert any(
+        row.startswith(f"{sqd_measurement}|COMPLETED|0:0|1|") and "mem=2G" in row for row in sqd_accounting.splitlines()
+    ), sqd_accounting
 
 
 def test_partitions() -> None:
